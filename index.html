@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lash Curvy Sexy | Estrategia de Expansión & Pricing 2025</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chosen Palette: Warm Neutrals & Beauty Tones -->
+    <!-- Colors: 
+         Background: #FAF9F6 (Off White / Alabaster)
+         Primary Text: #4A403A (Dark Brown)
+         Accent 1 (Soft Rose): #E5B8B7
+         Accent 2 (Gold/Bronze): #Cca43b
+         Secondary UI: #F2E8E4 (Pale Pink/Beige)
+    -->
+
+    <!-- Application Structure Plan: 
+         1. Executive Summary & KPIs: Immediate view of the "Current State" using the provided historical data. Visualization of the Volume vs. Ticket problem.
+         2. Market Gap Analysis: A section dedicated to comparing the current density of the "Extensiones" course (14 techniques!) vs market standards, highlighting the opportunity for splitting content.
+         3. Strategic Catalog (New Courses): Interactive cards showing the proposed breakdown of courses to generate "More Volume" and recurring students.
+         4. Learning Routes (Rutas): A visual flow chart (HTML/CSS) connecting courses into logical bundles (Entry -> Pro -> Business).
+         5. Recommended Pricing: A dynamic table showing the proposed pricing strategy to maximize volume while maintaining margins.
+    -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beauty: {
+                            50: '#fdfbfb',
+                            100: '#f7f0ef',
+                            200: '#ebdcd9',
+                            300: '#dcbdb8',
+                            400: '#c5928a',
+                            500: '#b06d63',
+                            600: '#965249',
+                            700: '#7d423b',
+                            800: '#693933',
+                            900: '#58332f',
+                        },
+                        neutral: {
+                            850: '#2a2624',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chart Container Styling Rules - STRICT ADHERENCE */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Base mobile height */
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Card Hover Effects */
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(176, 109, 99, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f0ef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dcbdb8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b06d63;
+        }
+
+        /* Route Connector Lines */
+        .route-connector {
+            position: absolute;
+            left: 50%;
+            bottom: -2rem;
+            width: 2px;
+            height: 2rem;
+            background-color: #dcbdb8;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #b06d63;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-beauty-50 text-neutral-850 font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-beauty-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <span class="text-beauty-600 text-2xl"><i class="fas fa-eye"></i></span>
+                        <span class="font-bold text-xl tracking-tight text-gray-800">Lash<span class="text-beauty-500">Curvy</span>Sexy</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="scrollToId('dashboard')" class="text-gray-500 hover:text-beauty-600 px-3 py-2 rounded-md text-sm font-medium transition">Diagnóstico</button>
+                    <button onclick="scrollToId('gaps')" class="text-gray-500 hover:text-beauty-600 px-3 py-2 rounded-md text-sm font-medium transition">Oportunidades</button>
+                    <button onclick="scrollToId('new-courses')" class="text-gray-500 hover:text-beauty-600 px-3 py-2 rounded-md text-sm font-medium transition">Nuevos Cursos</button>
+                    <button onclick="scrollToId('routes')" class="text-gray-500 hover:text-beauty-600 px-3 py-2 rounded-md text-sm font-medium transition">Rutas de Aprendizaje</button>
+                </div>
+                <!-- Mobile menu button placeholder -->
+                <div class="flex items-center md:hidden">
+                    <button class="text-gray-500 hover:text-beauty-600"><i class="fas fa-bars text-xl"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Context -->
+    <header class="bg-white border-b border-beauty-100">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+                Estrategia "Más Volumen" 2025
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                Análisis táctico para la sede Breña. Reestructuración del catálogo para maximizar la captación de alumnas principiantes y aumentar el ciclo de vida del cliente (LTV).
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-beauty-100 text-beauty-800">
+                    <i class="fas fa-map-marker-alt mr-2"></i> Lima, Perú
+                </span>
+                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-beauty-100 text-beauty-800">
+                    <i class="fas fa-users mr-2"></i> Público: Principiante/Intermedio
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20">
+
+        <!-- SECTION 1: DIAGNOSTICO (Data Visualization) -->
+        <section id="dashboard" class="scroll-mt-24">
+            <div class="flex items-center mb-6">
+                <div class="bg-beauty-100 p-3 rounded-lg mr-4 text-beauty-600"><i class="fas fa-chart-pie text-2xl"></i></div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Diagnóstico de Performance</h2>
+                    <p class="text-gray-500 text-sm">Análisis de datos históricos: Ingresos vs. Volumen de Alumnas</p>
+                </div>
+            </div>
+            
+            <p class="mb-8 text-gray-600 max-w-4xl">
+                Analizando la data histórica provista, observamos una clara dicotomía: Los talleres de <strong>Pestañas</strong> y <strong>Miradas</strong> generan el volumen de tráfico (70% de las alumnas), mientras que <strong>Cejas</strong> aporta el ticket alto. El curso actual de "Extensión de Pestañas" (S/ 250) está <strong>saturado de contenido</strong> (14 técnicas), lo que impide la recompra y especialización.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <!-- KPI Cards -->
+                <div class="bg-white overflow-hidden shadow rounded-lg border-l-4 border-beauty-400">
+                    <div class="p-5">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Ventas Totales (Histórico)</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-gray-900">S/ 127,734</dd>
+                    </div>
+                </div>
+                <div class="bg-white overflow-hidden shadow rounded-lg border-l-4 border-beauty-400">
+                    <div class="p-5">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Total Alumnas</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-gray-900">456</dd>
+                    </div>
+                </div>
+                <div class="bg-white overflow-hidden shadow rounded-lg border-l-4 border-yellow-500">
+                    <div class="p-5">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Ticket Promedio Global</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-gray-900">S/ 280</dd>
+                    </div>
+                </div>
+                <div class="bg-white overflow-hidden shadow rounded-lg border-l-4 border-red-400">
+                    <div class="p-5">
+                        <dt class="text-sm font-medium text-gray-500 truncate">Oportunidad Perdida</dt>
+                        <dd class="mt-1 text-sm text-gray-600">Re-compra en Extensiones</dd>
+                        <span class="text-xs text-red-500">Curso actual incluye todo (14 técnicas)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4 text-center">Matriz Volumen vs. Ingresos</h3>
+                    <div class="chart-container">
+                        <canvas id="revenueVolumeChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-500 text-center">
+                        <i class="fas fa-info-circle mr-1"></i> "Cejas" es el producto estrella en facturación, pero "Miradas" y "Pestañas" traen el tráfico.
+                    </p>
+                </div>
+
+                <!-- Chart 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4 text-center">Distribución de Ingresos por Categoría</h3>
+                    <div class="chart-container">
+                        <canvas id="revenueShareChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-500 text-center">
+                        <i class="fas fa-info-circle mr-1"></i> "Labios" tiene una participación marginal y debe ser reevaluado o empaquetado como bonus.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: GAP ANALYSIS -->
+        <section id="gaps" class="scroll-mt-24 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+            <div class="flex items-center mb-6">
+                <div class="bg-red-100 p-3 rounded-lg mr-4 text-red-600"><i class="fas fa-search-dollar text-2xl"></i></div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Análisis de Huecos (Gaps)</h2>
+                    <p class="text-gray-500 text-sm">Comparativa vs. Oferta Actual y Mercado</p>
+                </div>
+            </div>
+
+            <div class="prose max-w-none text-gray-600 mb-8">
+                <p>
+                    Se ha detectado un error estratégico en el curso actual <strong>"Extensión de Pestañas (14 técnicas)"</strong> a S/ 250. Al entregar <em>todas</em> las técnicas (desde Clásicas hasta Mega Volumen y Efectos) en un solo taller, <strong>eliminamos la necesidad de que la alumna regrese</strong> a perfeccionarse. El mercado divide esto en 3 niveles distintos.
+                </p>
+            </div>
+
+            <!-- Interactive Gap Table -->
+            <div class="overflow-hidden border border-gray-200 rounded-lg">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Habilidad / Tema</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Lash Curvy Sexy (Actual)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Competencia Estándar</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Oportunidad (Gap)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                        <!-- Row 1 -->
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 font-medium text-gray-900">Estructura Curricular</td>
+                            <td class="px-6 py-4 text-red-500 bg-red-50 rounded-lg m-2">
+                                <i class="fas fa-exclamation-triangle mr-1"></i> Todo en 1 (14 técnicas)
+                            </td>
+                            <td class="px-6 py-4 text-gray-500">Dividido: Clásicas / Volumen / Efectos</td>
+                            <td class="px-6 py-4 text-green-600 font-bold">Dividir para revender (LTV)</td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 font-medium text-gray-900">Tendencias (Wispy, Anime)</td>
+                            <td class="px-6 py-4 text-gray-500">Incluido en básico (perdido)</td>
+                            <td class="px-6 py-4 text-gray-500">Workshop Específico (S/ 150-200)</td>
+                            <td class="px-6 py-4 text-green-600 font-bold">Crear Workshop "Trendy"</td>
+                        </tr>
+                        <!-- Row 3 -->
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 font-medium text-gray-900">Negocio & Foto</td>
+                            <td class="px-6 py-4 text-gray-500">Mencionado brevemente</td>
+                            <td class="px-6 py-4 text-gray-500">Talleres de "Lash Business"</td>
+                            <td class="px-6 py-4 text-green-600 font-bold">Nuevo Curso de Gestión</td>
+                        </tr>
+                        <!-- Row 4 -->
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 font-medium text-gray-900">Precio de Entrada</td>
+                            <td class="px-6 py-4 text-gray-500">S/ 130 (Miradas)</td>
+                            <td class="px-6 py-4 text-gray-500">S/ 150 - S/ 200</td>
+                            <td class="px-6 py-4 text-blue-600 font-bold">Mantener agresividad (Gancho)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3: NEW COURSES PROPOSAL -->
+        <section id="new-courses" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="bg-beauty-100 p-3 rounded-lg mr-4 text-beauty-600"><i class="fas fa-graduation-cap text-2xl"></i></div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Propuesta de Nuevos Cursos</h2>
+                        <p class="text-gray-500 text-sm">Catálogo optimizado para recurrencia</p>
+                    </div>
+                </div>
+                
+                <!-- Filters -->
+                <div class="flex space-x-2 bg-gray-100 p-1 rounded-lg self-start">
+                    <button onclick="filterCourses('all')" class="filter-btn active px-4 py-2 text-sm font-medium rounded-md transition-all bg-white text-gray-800 shadow-sm" data-filter="all">Todos</button>
+                    <button onclick="filterCourses('principiante')" class="filter-btn px-4 py-2 text-sm font-medium rounded-md transition-all text-gray-500 hover:bg-white/50" data-filter="principiante">Principiante</button>
+                    <button onclick="filterCourses('avanzado')" class="filter-btn px-4 py-2 text-sm font-medium rounded-md transition-all text-gray-500 hover:bg-white/50" data-filter="avanzado">Avanzado</button>
+                </div>
+            </div>
+
+            <p class="mb-6 text-gray-600">
+                A continuación, desglosamos la malla actual en productos específicos. <strong>Haz clic en las tarjetas</strong> para ver el enfoque de ventas.
+            </p>
+
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Courses injected via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: RUTAS DE APRENDIZAJE -->
+        <section id="routes" class="scroll-mt-24 bg-beauty-50 rounded-2xl p-8 border border-beauty-100">
+            <div class="flex items-center mb-6">
+                <div class="bg-purple-100 p-3 rounded-lg mr-4 text-purple-600"><i class="fas fa-route text-2xl"></i></div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Rutas de Aprendizaje (Bundles)</h2>
+                    <p class="text-gray-500 text-sm">Estrategia para aumentar el Ticket por Alumna</p>
+                </div>
+            </div>
+
+            <p class="mb-10 text-gray-600 max-w-3xl">
+                En lugar de vender cursos sueltos, venderemos <strong>"Carreras Cortas"</strong>. Esto justifica un precio mayor y asegura la lealtad de la alumna desde su inicio hasta su especialización.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Ruta 1 -->
+                <div class="relative bg-white p-6 rounded-xl shadow-md border-t-4 border-teal-400 hover-card flex flex-col items-center text-center">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Ruta "Lashista Start"</h3>
+                    <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full mb-6">Principiante Absoluta</span>
+                    
+                    <div class="w-full space-y-8 relative pb-4">
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">1. Lifting & Tinte</div>
+                        </div>
+                        <div class="route-connector"></div>
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">2. Extensiones Clásicas (1:1)</div>
+                        </div>
+                        <div class="route-connector"></div>
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">3. Marketing Básico</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-100 w-full">
+                        <p class="text-xs text-gray-400 uppercase tracking-wide">Precio Bundle Sugerido</p>
+                        <p class="text-2xl font-bold text-teal-600">S/ 380</p>
+                        <p class="text-xs text-red-400 line-through">Antes: S/ 450</p>
+                    </div>
+                </div>
+
+                <!-- Ruta 2 -->
+                <div class="relative bg-white p-6 rounded-xl shadow-md border-t-4 border-beauty-500 hover-card flex flex-col items-center text-center">
+                    <div class="absolute -top-3 bg-beauty-500 text-white text-xs px-3 py-1 rounded-full shadow-sm font-bold">MÁS VENDIDA</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Ruta "Master en Volúmenes"</h3>
+                    <span class="bg-beauty-100 text-beauty-800 text-xs px-2 py-1 rounded-full mb-6">Intermedia / Especialización</span>
+                    
+                    <div class="w-full space-y-8 relative pb-4">
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">1. Taller Clásicas (Nivelación)</div>
+                        </div>
+                        <div class="route-connector"></div>
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">2. Volumen Tecnológico & Ruso</div>
+                        </div>
+                        <div class="route-connector"></div>
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">3. Workshop Efectos (Foxy/Anime)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-100 w-full">
+                        <p class="text-xs text-gray-400 uppercase tracking-wide">Precio Bundle Sugerido</p>
+                        <p class="text-2xl font-bold text-beauty-600">S/ 450</p>
+                        <p class="text-xs text-red-400 line-through">Antes: S/ 600</p>
+                    </div>
+                </div>
+
+                <!-- Ruta 3 -->
+                <div class="relative bg-white p-6 rounded-xl shadow-md border-t-4 border-gray-800 hover-card flex flex-col items-center text-center">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Ruta "Total Beauty Business"</h3>
+                    <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full mb-6">Avanzada / Emprendedora</span>
+                    
+                    <div class="w-full space-y-8 relative pb-4">
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">1. Cejas HD & Henna</div>
+                        </div>
+                        <div class="route-connector"></div>
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">2. Laminado de Cejas</div>
+                        </div>
+                        <div class="route-connector"></div>
+                        <div class="relative z-10">
+                            <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg text-sm font-medium">3. Fotografía & Gestión</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-100 w-full">
+                        <p class="text-xs text-gray-400 uppercase tracking-wide">Precio Bundle Sugerido</p>
+                        <p class="text-2xl font-bold text-gray-800">S/ 400</p>
+                        <p class="text-xs text-red-400 line-through">Antes: S/ 550</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5: RECOMMENDATIONS -->
+        <section class="bg-neutral-850 text-white rounded-2xl p-8 lg:p-12 shadow-lg">
+            <h2 class="text-3xl font-bold mb-6">Recomendaciones Finales para Breña</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold text-beauty-300 mb-4">1. Estrategia de Volumen</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-3 text-green-400"></i> Mantener precios de entrada bajos (S/ 130) como "Loss Leader" para llenar base de datos.</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-3 text-green-400"></i> Promociones "2x Amigas" los días de semana (martes/miércoles) para llenar cupos de 6-9 personas.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-beauty-300 mb-4">2. Diferenciación</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-3 text-green-400"></i> El "Curso de 14 Técnicas" debe morir. Nace el "Sistema Modular".</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-3 text-green-400"></i> Incluir siempre "Cómo tomar la foto para Instagram" en todos los talleres. Es lo que más valoran hoy.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 Lash Curvy Sexy - Informe de Inteligencia de Mercado.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA STORE ---
+        const internalData = [
+            { label: 'Pestañas (Ext)', sales: 166, revenue: 41251, color: '#b06d63' }, // Primary
+            { label: 'Miradas (Lift)', sales: 152, revenue: 23481, color: '#e5b8b7' }, // Soft Rose
+            { label: 'Cejas PRO', sales: 88, revenue: 51000, color: '#cca43b' },    // Gold/High value
+            { label: 'Hennalash', sales: 45, revenue: 10752, color: '#dcbdb8' },    // Muted
+            { label: 'Labios', sales: 5, revenue: 1250, color: '#9ca3af' }          // Gray/Low
+        ];
+
+        const newCoursesData = [
+            {
+                id: 1,
+                title: "Taller Express: Lifting & Tinte",
+                category: "principiante",
+                duration: "1 Día Intensivo",
+                price: "S/ 130",
+                description: "El producto gancho. Enfocado en bioseguridad y resultados inmediatos. Ideal para captar leads.",
+                features: ["Modelo Real", "Kit Básico", "Certificado"],
+                icon: "fa-eye"
+            },
+            {
+                id: 2,
+                title: "Extensiones I: Clásicas Perfectas",
+                category: "principiante",
+                duration: "2 Días",
+                price: "S/ 200",
+                description: "Fundamentos sólidos. Solo técnica 1 a 1. Eliminamos volumen para evitar saturación.",
+                features: ["Aislamiento", "Mapeo Básico", "Práctica Esponja + Modelo"],
+                icon: "fa-feather"
+            },
+            {
+                id: 3,
+                title: "Extensiones II: Volúmenes & Tecnológicos",
+                category: "avanzado",
+                duration: "2 Días",
+                price: "S/ 250",
+                description: "Para egresadas de Clásicas. Armado de abanicos 2D-5D y fibras tecnológicas.",
+                features: ["Armado de Fans", "Cristalización", "Retención"],
+                icon: "fa-layer-group"
+            },
+            {
+                id: 4,
+                title: "Workshop: Efectos Trendy (Anime/Foxy)",
+                category: "avanzado",
+                duration: "1 Día (4 horas)",
+                price: "S/ 150",
+                description: "Curso rápido de actualización. Alta demanda en Instagram.",
+                features: ["Mapping Avanzado", "Direccionamiento", "Efecto Mojado"],
+                icon: "fa-star"
+            },
+            {
+                id: 5,
+                title: "Lash Business & Fotografía",
+                category: "negocio",
+                duration: "1 Día",
+                price: "S/ 120",
+                description: "Cómo vender, editar fotos en celular y manejo de agenda.",
+                features: ["Edición App", "Costos", "Atención al Cliente"],
+                icon: "fa-mobile-alt"
+            },
+             {
+                id: 6,
+                title: "Cejas HD: Visagismo + Henna",
+                category: "principiante",
+                duration: "1 Día",
+                price: "S/ 180",
+                description: "Diseño de miradas sin agujas. Alta rotación y bajo costo de insumos.",
+                features: ["Mapeo con hilo", "Preparación de Henna", "Epilación"],
+                icon: "fa-pencil-alt"
+            }
+        ];
+
+        // --- CHART INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+            renderCourses('all');
+        });
+
+        function initCharts() {
+            // Chart 1: Revenue vs Volume (Scatter Plot logic visualized as Bar for simplicity)
+            const ctx1 = document.getElementById('revenueVolumeChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: internalData.map(d => d.label),
+                    datasets: [
+                        {
+                            label: 'Ingresos (PEN)',
+                            data: internalData.map(d => d.revenue),
+                            backgroundColor: internalData.map(d => d.color),
+                            order: 2,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Volumen Alumnas',
+                            data: internalData.map(d => d.sales),
+                            type: 'line',
+                            borderColor: '#4A403A',
+                            borderWidth: 2,
+                            pointBackgroundColor: '#fff',
+                            pointRadius: 5,
+                            order: 1,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            title: { display: true, text: 'Ingresos (S/)' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: 'Cant. Alumnas' }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Revenue Share (Doughnut)
+            const ctx2 = document.getElementById('revenueShareChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: internalData.map(d => d.label),
+                    datasets: [{
+                        data: internalData.map(d => d.revenue),
+                        backgroundColor: internalData.map(d => d.color),
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // --- COURSE RENDERING & FILTERING ---
+        function renderCourses(filter) {
+            const grid = document.getElementById('courses-grid');
+            grid.innerHTML = ''; // Clear existing
+
+            const filteredCourses = filter === 'all' 
+                ? newCoursesData 
+                : newCoursesData.filter(c => c.category === filter || (filter === 'avanzado' && c.category === 'negocio'));
+
+            filteredCourses.forEach(course => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-sm border border-gray-100 hover-card p-6 flex flex-col justify-between';
+                
+                let badgeColor = course.category === 'principiante' ? 'bg-green-100 text-green-800' : 'bg-purple-100 text-purple-800';
+                
+                const featuresHtml = course.features.map(f => `<span class="text-xs bg-gray-50 text-gray-500 px-2 py-1 rounded border border-gray-200">${f}</span>`).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-10 h-10 rounded-full bg-beauty-50 flex items-center justify-center text-beauty-600">
+                                <i class="fas ${course.icon}"></i>
+                            </div>
+                            <span class="${badgeColor} text-xs px-2 py-1 rounded-full uppercase font-bold tracking-wide">${course.category}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 leading-tight">${course.title}</h3>
+                        <p class="text-sm text-gray-600 mb-4">${course.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${featuresHtml}
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                        <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> ${course.duration}</span>
+                        <span class="text-xl font-bold text-beauty-600">${course.price}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCourses(category) {
+            // Visual toggle for buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if(btn.dataset.filter === category) {
+                    btn.classList.add('bg-white', 'text-gray-800', 'shadow-sm');
+                    btn.classList.remove('text-gray-500', 'hover:bg-white/50');
+                } else {
+                    btn.classList.remove('bg-white', 'text-gray-800', 'shadow-sm');
+                    btn.classList.add('text-gray-500', 'hover:bg-white/50');
+                }
+            });
+            renderCourses(category);
+        }
+
+        // --- NAVIGATION ---
+        function scrollToId(id) {
+            const element = document.getElementById(id);
+            if(element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+    </script>
+    
+    <!-- Placeholder: Chosen Palette: Warm Neutrals & Beauty Tones -->
+    <!-- Placeholder: CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    
+</body>
+</html>
